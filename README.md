@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# N7 — The New Foundation of Modern Banking
 
-## Getting Started
+A pixel-perfect, responsive landing page for **N7** — a fintech banking solutions company. Built as a frontend technical assessment demonstrating modern web development practices.
 
-First, run the development server:
+![N7 Landing Page](./public/images/Overall%20website.png)
+
+## 🚀 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 14 (App Router) |
+| **Styling** | CSS Modules (Vanilla CSS) |
+| **Animations** | Framer Motion |
+| **Icons** | Lucide React |
+| **Fonts** | Google Fonts (DM Sans, Inter) |
+| **Deployment** | Vercel |
+
+## 📋 Features
+
+- **Pixel-Perfect Design** — Faithful implementation of the Figma design with precise spacing, typography, and visual consistency
+- **Fully Responsive** — Optimized for Desktop (1280px+), Tablet (768-1279px), and Mobile (<768px)
+- **Smooth Animations** — Scroll-triggered reveals, parallax effects, infinite marquee, and hover micro-interactions
+- **Component Architecture** — Clean, reusable component structure with CSS Modules for scoped styling
+- **Performance Optimized** — Static generation, lazy loading, optimized images, and minimal bundle size
+- **SEO Ready** — Proper meta tags, semantic HTML5, heading hierarchy, and accessibility
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm 9+
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <repo-url>
+cd n7-landing
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.js          # Root layout with SEO metadata
+│   ├── page.js            # Main landing page
+│   └── globals.css        # Global styles & design tokens
+├── components/
+│   ├── Navbar/            # Sticky navigation with mobile hamburger
+│   ├── Hero/              # Hero section with CTA buttons
+│   ├── TrustedBy/         # Partner logos strip
+│   ├── Solutions/         # 5 solution cards grid
+│   ├── CloudBanking/      # Cloud banking showcase with dashboards
+│   ├── Features/          # 6 feature cards in 3x2 grid
+│   ├── CTABanner/         # Reusable CTA (dark & blue variants)
+│   ├── Marquee/           # Infinite scrolling ticker
+│   ├── DigitalBanking/    # Mobile app showcase with phone mockups
+│   ├── Blog/              # Blog articles grid
+│   ├── CaseStudies/       # Case studies carousel
+│   └── Footer/            # Site footer with links
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Design Decisions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **CSS Modules over Tailwind**: Chosen for maximum control over pixel-perfect styling and maintainability
+- **Framer Motion**: Provides smooth, performant animations with scroll-triggered reveals
+- **Component-per-section**: Each page section is an independent, self-contained component
+- **CSS Custom Properties**: Centralized design tokens for consistent theming
 
-## Deploy on Vercel
+## 📱 Responsive Breakpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Breakpoint | Target Device |
+|------------|--------------|
+| ≥1280px | Desktop |
+| 768px–1279px | Tablet |
+| <768px | Mobile |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔗 Deployment
+
+This project is deployed on Vercel. Push to `main` branch for automatic deployment.
+
+## 📄 License
+
+This project was created as a technical assessment.

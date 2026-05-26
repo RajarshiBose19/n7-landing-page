@@ -1,0 +1,154 @@
+.section {
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.header {
+  margin-bottom: 48px;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-white);
+}
+
+.carousel {
+  max-width: 640px;
+}
+
+.card {
+  background: var(--color-bg-card-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.cardDecor {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  opacity: 0.7;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-white);
+  margin-bottom: 12px;
+}
+
+.cardDesc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-gray);
+  margin-bottom: 24px;
+}
+
+.downloadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-accent-light-blue);
+  text-decoration: none;
+  transition: gap var(--transition-base);
+}
+
+.downloadLink:hover {
+  gap: 12px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+}
+
+.dotActive {
+  background: var(--color-accent-blue);
+  width: 28px;
+  border-radius: 5px;
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-gray);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.arrowBtn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--color-text-white);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .heading {
+    font-size: 30px;
+  }
+
+  .card {
+    padding: 32px;
+    min-height: 240px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+  }
+}

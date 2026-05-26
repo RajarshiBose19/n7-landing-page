@@ -1,0 +1,131 @@
+.section {
+  padding: 100px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Top content row */
+.topContent {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-white);
+}
+
+.subtext {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-gray);
+  max-width: 420px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-light-blue);
+  text-decoration: none;
+  transition: gap var(--transition-base);
+  margin-top: 8px;
+}
+
+.link:hover {
+  gap: 12px;
+}
+
+.smallDashboard {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.smallDashboard img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-xl);
+}
+
+/* Large laptop dashboard */
+.laptopWrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.laptopFrame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 
+    0 40px 100px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 60px rgba(37, 99, 235, 0.06);
+}
+
+.laptopImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.laptopGlow {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 1024px) {
+  .topContent {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .heading {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .heading {
+    font-size: 30px;
+  }
+
+  .topContent {
+    margin-bottom: 48px;
+  }
+}
