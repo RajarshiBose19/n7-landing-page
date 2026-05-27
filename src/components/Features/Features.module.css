@@ -1,6 +1,8 @@
 .section {
   padding: 100px 0;
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-primary);
+  overflow: hidden;
+  position: relative;
 }
 
 .container {
@@ -9,84 +11,152 @@
   padding: 0 40px;
 }
 
-.header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 64px;
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 5%;
+  align-items: center;
 }
 
-.label {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--color-accent-light-blue);
-  margin-bottom: 16px;
+.imageCol {
+  display: flex;
+  justify-content: flex-end;
+  overflow: visible;
+  width: 100%;
+}
+
+.laptopContainer {
+  position: relative;
+  width: 180%;
+  max-width: 1050px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .laptopContainer {
+    transform: translateX(-18%);
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1024px) {
+  .content {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 4%;
+  }
+
+  .laptopContainer {
+    transform: translateX(-18%) !important;
+  }
+}
+
+.laptopSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110%;
+  height: 110%;
+  background: radial-gradient(circle, rgba(0, 180, 253, 0.15) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .heading {
   font-family: var(--font-heading);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--color-text-white);
+  letter-spacing: -0.01em;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+.nowrap {
+  white-space: normal;
 }
 
-.card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  transition: all var(--transition-slow);
+@media (min-width: 1200px) {
+  .nowrap {
+    white-space: nowrap;
+  }
 }
 
-.card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--color-border-light);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-}
-
-.cardIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: rgba(37, 99, 235, 0.1);
-  color: var(--color-accent-light-blue);
-  margin-bottom: 18px;
-}
-
-.cardTitle {
+.subtitle {
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text-white);
-  margin-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 4px;
 }
 
-.cardDesc {
-  font-size: 14px;
-  line-height: 1.65;
+.listGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.listCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #009BFD 0%, #003ACE 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.itemText {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
   color: var(--color-text-gray);
+  opacity: 0.7;
 }
 
-@media (max-width: 1024px) {
-  .heading {
-    font-size: 34px;
+@media (max-width: 1200px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+  .listGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .laptopContainer {
+    transform: none !important;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
   }
 }
 
@@ -95,11 +165,12 @@
     padding: 0 20px;
   }
 
-  .heading {
-    font-size: 28px;
+  .listGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .heading {
+    font-size: 28px;
   }
 }

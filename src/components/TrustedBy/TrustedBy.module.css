@@ -1,7 +1,5 @@
 .section {
-  padding: 48px 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  padding: 40px 0 60px;
 }
 
 .container {
@@ -12,12 +10,13 @@
 
 .inner {
   display: flex;
-  align-items: center;
-  gap: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .label {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -34,19 +33,22 @@
 .logoItem {
   display: flex;
   align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.35);
+  transition: all var(--transition-base);
+  cursor: default;
 }
 
-.logoPlaceholder {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.3);
-  letter-spacing: 1px;
-  transition: color var(--transition-base);
+.logoItem:hover {
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
 }
 
-.logoPlaceholder:hover {
-  color: rgba(255, 255, 255, 0.5);
+.logoName {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
 }
 
 @media (max-width: 768px) {

@@ -1,61 +1,138 @@
 .section {
-  background: var(--color-marquee-bg);
-  padding: 28px 0;
+  background: #ffffff;
+  padding: 24px 0;
   overflow: hidden;
   position: relative;
+  border-top: 1px solid rgba(0, 13, 18, 0.05);
+  border-bottom: 1px solid rgba(0, 13, 18, 0.05);
+  display: flex;
+  align-items: center;
 }
 
 .track {
   display: flex;
+  width: max-content;
   overflow: hidden;
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 36px;
   white-space: nowrap;
   animation: marquee 30s linear infinite;
-}
-
-.item {
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--color-bg-primary);
+  will-change: transform;
   flex-shrink: 0;
 }
 
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-shrink: 0;
+}
+
+.phrase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.text {
+  font-family: var(--font-heading);
+  font-size: 47px;
+  font-weight: 600;
+  color: #000d12;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
 .brand {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, #1e40af, #2563eb);
+  font-family: var(--font-heading);
+  font-size: 47px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #00B4FD 0%, #003ACE 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  display: inline-block;
 }
 
-.star {
-  color: var(--color-accent-blue);
-  font-size: 20px;
+.starSvg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.wave {
+  height: 68px;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+  transform: translateY(-2px);
 }
 
 @keyframes marquee {
   0% {
     transform: translateX(0);
   }
+
   100% {
-    transform: translateX(-33.33%);
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1024px) {
+
+  .text,
+  .brand {
+    font-size: 36px;
+  }
+
+  .starSvg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .wave {
+    height: 52px;
+  }
+
+  .inner,
+  .segment {
+    gap: 24px;
   }
 }
 
 @media (max-width: 768px) {
-  .item {
-    font-size: 18px;
+  .section {
+    padding: 16px 0;
   }
 
+  .text,
   .brand {
-    font-size: 24px;
+    font-size: 26px;
+  }
+
+  .starSvg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wave {
+    height: 38px;
+  }
+
+  .inner,
+  .segment {
+    gap: 16px;
+  }
+
+  .phrase {
+    gap: 8px;
   }
 }

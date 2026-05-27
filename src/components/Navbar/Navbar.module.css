@@ -1,101 +1,123 @@
 .navbar {
   position: fixed;
-  top: 0;
+  top: 31px;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 18px 0;
-  transition: all 0.35s ease;
-}
-
-.scrolled {
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
 }
 
 .container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 40px;
+  width: 100%;
+  max-width: 820px;
+  height: 54px;
+  background: rgba(47, 47, 47, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 0 16px 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  pointer-events: auto;
+  box-sizing: border-box;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--color-text-white);
   text-decoration: none;
+  padding-left: 2px;
 }
 
 .logoText {
   font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  color: var(--color-text-gray);
 }
 
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 32px;
 }
 
-.navLink {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-gray);
-  text-decoration: none;
-  transition: color var(--transition-base);
+.navItem {
   position: relative;
 }
 
-.navLink::after {
-  content: '';
+.hoverBg {
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--color-accent-blue);
-  transition: width var(--transition-base);
+  top: -6px;
+  bottom: -6px;
+  left: -12px;
+  right: -12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.navLink {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--color-text-gray);
+  text-decoration: none;
+  transition: color var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.chevron {
+  opacity: 0.8;
+  color: var(--color-text-gray);
+  transition: transform var(--transition-base);
 }
 
 .navLink:hover {
   color: var(--color-text-white);
 }
 
-.navLink:hover::after {
-  width: 100%;
+.navLink:hover .chevron {
+  transform: translateY(1px);
 }
 
 .navActions {
   display: flex;
   align-items: center;
-  gap: 16px;
 }
 
-.loginBtn {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 28px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-text-white);
+.demoBtn {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  width: 170px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--color-text-gray);
+  color: var(--color-text-gray);
   text-decoration: none;
   transition: all var(--transition-base);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.loginBtn:hover {
-  border-color: rgba(255, 255, 255, 0.5);
+.demoBtn:hover {
+  border-color: var(--color-text-white);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -111,57 +133,59 @@
 .mobileMenu {
   display: none;
   position: fixed;
-  top: 64px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 96px;
+  left: 10%;
+  right: 10%;
   background: rgba(11, 15, 25, 0.98);
   backdrop-filter: blur(20px);
-  padding: 40px;
-  transform: translateX(100%);
-  transition: transform 0.35s ease;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
   z-index: 999;
 }
 
 .mobileMenuOpen {
-  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .mobileNavLinks {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
 .mobileNavLink {
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--color-text-gray);
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  text-decoration: none;
-  transition: color var(--transition-base);
-}
-
-.mobileNavLink:hover {
-  color: var(--color-text-white);
-}
-
-.mobileLoginBtn {
-  display: inline-block;
-  margin-top: 32px;
   font-size: 16px;
-  font-weight: 600;
-  padding: 14px 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--color-text-gray);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.mobileDemoBtn {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: var(--color-text-white);
   text-decoration: none;
   text-align: center;
-  width: 100%;
+  text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .navLinks,
   .navActions {
     display: none;
@@ -176,6 +200,6 @@
   }
 
   .container {
-    padding: 0 20px;
+    padding: 10px 20px;
   }
 }

@@ -21,13 +21,12 @@ export default function Home() {
         <Solutions />
         <CloudBanking />
         <Features />
-        <CTABanner variant="dark" />
+        <CTABanner watermark="CB7" companyName="CB7" />
         <Marquee />
         <DigitalBanking />
-        <CTABanner variant="blue" />
         <Blog />
         <CaseStudies />
-        <CTABanner variant="dark" />
+        <CTABanner watermark="" companyName="CB7" flat />
       </main>
       <Footer />
     </>

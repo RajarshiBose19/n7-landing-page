@@ -3,48 +3,63 @@
 import { motion } from 'framer-motion';
 import styles from './CTABanner.module.css';
 
-export default function CTABanner({ variant = 'dark' }) {
-  const isDark = variant === 'dark';
-  const isBlue = variant === 'blue';
-
+export default function CTABanner({ watermark = 'CB7', companyName = 'CB7', flat = false, lightBg = false }) {
   return (
-    <section
-      className={`${styles.section} ${isBlue ? styles.blue : ''}`}
-      id="contact"
-    >
+    <section className={`${styles.section} ${flat ? styles.flatSection : ''} ${lightBg ? styles.lightBg : ''}`}>
       <div className={styles.container}>
         <motion.div
-          className={styles.content}
+          className={`${styles.card} ${flat ? styles.flatCard : ''}`}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
         >
-          <div className={styles.textBlock}>
-            <h2 className={styles.heading}>
-              Take the full advantage of<br />
-              going paper-less now.
-            </h2>
-            <p className={styles.subtext}>
-              N7 helps you and your team collaborate seamlessly to empower your banking operations 
-              with digital-first solutions and paperless workflows.
-            </p>
-          </div>
+          {watermark === 'CB7' ? (
+            <div className={styles.watermark}>
+              <svg viewBox="249 -28 1096 411" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ctaWatermarkGrad" x1="249" y1="381" x2="1345" y2="-28" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#00B4FD" stopOpacity="0.42" />
+                    <stop offset="1" stopColor="#004CFF" stopOpacity="0.35" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M440.784 381.154C400.7 381.154 366.533 374.091 338.283 359.966C310.415 345.46 289.037 323.127 274.148 292.968C259.26 262.81 251.815 224.444 251.815 177.869C251.815 109.154 268.422 58.1894 301.634 24.9767C335.229 -8.61768 381.803 -25.4149 441.357 -25.4149C474.188 -25.4149 503.583 -19.8794 529.542 -8.80857C555.883 2.26231 576.498 18.8686 591.386 41.0104C606.656 62.7704 614.292 90.6385 614.292 124.615H549.012C549.012 103.618 544.621 86.0575 535.841 71.9326C527.061 57.8076 514.463 47.1185 498.047 39.8651C482.014 32.6118 463.308 28.9851 441.929 28.9851C415.206 28.9851 392.492 34.3297 373.786 45.0188C355.462 55.3262 341.528 70.9781 331.984 91.9747C322.822 112.971 318.241 139.694 318.241 172.143V184.741C318.241 217.19 322.822 243.913 331.984 264.91C341.528 285.906 355.462 301.558 373.786 311.865C392.11 321.791 414.825 326.754 441.929 326.754C464.071 326.754 483.35 323.318 499.765 316.446C516.181 309.193 528.779 298.504 537.559 284.379C546.721 270.254 551.302 252.693 551.302 231.697H614.292C614.292 265.673 606.656 293.732 591.386 315.874C576.498 338.016 555.883 354.431 529.542 365.12C503.583 375.809 473.997 381.154 440.784 381.154ZM685.647 374.282V-18.5433H894.085C915.845 -18.5433 934.933 -14.5349 951.348 -6.51804C967.764 1.11705 980.552 12.1879 989.714 26.6946C999.258 41.2013 1004.03 58.1894 1004.03 77.6589C1004.03 92.5473 1001.17 106.1 995.441 118.316C990.096 130.532 982.461 140.839 972.535 149.238C962.992 157.636 952.112 163.935 939.895 168.135V170.425C954.02 173.479 966.618 179.206 977.689 187.604C989.142 195.621 998.113 206.31 1004.6 219.672C1011.47 232.651 1014.91 248.303 1014.91 266.627C1014.91 291.441 1009.37 311.865 998.304 327.899C987.615 343.933 973.299 355.767 955.357 363.402C937.414 370.656 916.99 374.282 894.085 374.282H685.647ZM749.782 319.31H888.931C906.492 319.31 920.808 314.729 931.879 305.566C943.331 296.023 949.058 280.752 949.058 259.756C949.058 247.158 946.576 236.469 941.613 227.688C937.032 218.526 929.97 211.655 920.426 207.074C910.882 202.111 898.857 199.629 884.35 199.629H749.782V319.31ZM749.782 145.802H879.196C891.413 145.802 901.911 143.512 910.691 138.93C919.472 134.349 926.152 127.86 930.733 119.461C935.696 111.062 938.178 101.709 938.178 91.402C938.178 72.696 933.024 58.9529 922.716 50.1725C912.791 41.0104 899.62 36.4294 883.205 36.4294H749.782V145.802ZM1124.94 374.282C1124.94 340.306 1129.14 307.475 1137.54 275.79C1145.94 243.722 1157.2 213.373 1171.32 184.741C1185.83 155.728 1201.48 128.814 1218.28 104C1235.46 78.8041 1252.45 56.2806 1269.24 36.4294H1065.39V-18.5433H1343.69V19.823C1330.32 35.8567 1316.39 53.6083 1301.88 73.0778C1287.38 92.1655 1273.44 112.589 1260.08 134.349C1246.72 156.109 1234.69 178.633 1224.01 201.92C1213.7 225.207 1205.49 249.067 1199.38 273.499C1193.27 297.55 1190.22 321.791 1190.22 346.223V374.282H1124.94Z"
+                  stroke="url(#ctaWatermarkGrad)"
+                  strokeWidth="2.5"
+                  fill="none"
+                />
+              </svg>
+            </div>
+          ) : (
+            <div className={styles.watermarkText}>
+              {watermark}
+            </div>
+          )}
 
-          <div className={styles.actions}>
-            <a href="#contact" className={`btn ${isDark ? 'btn-primary' : 'btn-outline-dark'} ${styles.ctaBtn}`}>
-              Contact Us
-            </a>
-            <a href="#" className={`btn ${isDark ? 'btn-outline' : 'btn-outline-dark'} ${styles.ctaBtn}`}>
-              Report Sales
-            </a>
+          <div className={styles.content}>
+            <div className={styles.textBlock}>
+              <h2 className={styles.heading}>
+                Take the full advantage of<br />
+                going paper-less now.
+              </h2>
+              <p className={styles.subtext}>
+                {companyName} helps your financial institution improve the client experience,<br />
+                automate and optimize procedures, simplify banking operations
+              </p>
+            </div>
+
+            <div className={styles.actions}>
+              <a href="#contact" className={`btn btn-outline ${styles.btnContact}`}>
+                CONTACT US
+              </a>
+              <a href="#contact" className={`btn btn-primary ${styles.btnDemo}`}>
+                REQUEST DEMO
+              </a>
+            </div>
           </div>
         </motion.div>
-
-        {isDark && <div className={styles.watermark}>N7</div>}
       </div>
-
-      {isBlue && <div className={styles.blueBg} />}
     </section>
   );
 }
