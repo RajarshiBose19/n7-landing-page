@@ -1,101 +1,43 @@
 # N7 — The New Foundation of Modern Banking
 
-A pixel-perfect, responsive landing page for **N7** — a fintech banking solutions company. Built as a frontend technical assessment demonstrating modern web development practices.
+A pixel-perfect, highly responsive marketing landing page for **N7**, demonstrating premium animations, custom vector graphics, and clean frontend architecture.
 
-![N7 Landing Page](./public/images/Overall%20website.png)
+## 🔗 Links
 
-## 🚀 Tech Stack
+- **Live Deployment**: [n7-black.vercel.app](https://n7-black.vercel.app/)
+- **GitHub Repository**: [github.com/RajarshiBose19/n7-landing-page](https://github.com/RajarshiBose19/n7-landing-page)
 
-| Layer | Technology |
-|-------|-----------|
-| **Framework** | Next.js 14 (App Router) |
-| **Styling** | CSS Modules (Vanilla CSS) |
-| **Animations** | Framer Motion |
-| **Icons** | Lucide React |
-| **Fonts** | Google Fonts (DM Sans, Inter) |
-| **Deployment** | Vercel |
 
-## 📋 Features
+## ✨ Key Features
 
-- **Pixel-Perfect Design** — Faithful implementation of the Figma design with precise spacing, typography, and visual consistency
-- **Fully Responsive** — Optimized for Desktop (1280px+), Tablet (768-1279px), and Mobile (<768px)
-- **Smooth Animations** — Scroll-triggered reveals, parallax effects, infinite marquee, and hover micro-interactions
-- **Component Architecture** — Clean, reusable component structure with CSS Modules for scoped styling
-- **Performance Optimized** — Static generation, lazy loading, optimized images, and minimal bundle size
-- **SEO Ready** — Proper meta tags, semantic HTML5, heading hierarchy, and accessibility
+- **Pixel-Perfect Execution** — Implementation of custom designs with precise spacing, layout grids, and premium typography.
+- **Fluid Animations** — Embedded custom 3D phone hover tilts, cinematic title masks, sliding pill navigation bar, and spring-loaded checklist reveals.
+- **Custom Vector Graphics** — Completely responsive inline SVGs and watermark backing graphics.
+- **Performance Optimized** — Lightweight bundles, lazy-loaded components, and optimized Next.js static rendering.
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm 9+
 
-### Installation
+### Installation & Development
 
 ```bash
-# Clone the repository
-git clone <repo-url>
-cd n7-landing
-
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start development server
+# 2. Start the local development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-### Build for Production
+## 📦 Production Build
+
+To build the static assets for production deployment:
 
 ```bash
 npm run build
-npm start
 ```
-
-## 📁 Project Structure
-
-```
-src/
-├── app/
-│   ├── layout.js          # Root layout with SEO metadata
-│   ├── page.js            # Main landing page
-│   └── globals.css        # Global styles & design tokens
-├── components/
-│   ├── Navbar/            # Sticky navigation with mobile hamburger
-│   ├── Hero/              # Hero section with CTA buttons
-│   ├── TrustedBy/         # Partner logos strip
-│   ├── Solutions/         # 5 solution cards grid
-│   ├── CloudBanking/      # Cloud banking showcase with dashboards
-│   ├── Features/          # 6 feature cards in 3x2 grid
-│   ├── CTABanner/         # Reusable CTA (dark & blue variants)
-│   ├── Marquee/           # Infinite scrolling ticker
-│   ├── DigitalBanking/    # Mobile app showcase with phone mockups
-│   ├── Blog/              # Blog articles grid
-│   ├── CaseStudies/       # Case studies carousel
-│   └── Footer/            # Site footer with links
-```
-
-## 🎨 Design Decisions
-
-- **CSS Modules over Tailwind**: Chosen for maximum control over pixel-perfect styling and maintainability
-- **Framer Motion**: Provides smooth, performant animations with scroll-triggered reveals
-- **Component-per-section**: Each page section is an independent, self-contained component
-- **CSS Custom Properties**: Centralized design tokens for consistent theming
-
-## 📱 Responsive Breakpoints
-
-| Breakpoint | Target Device |
-|------------|--------------|
-| ≥1280px | Desktop |
-| 768px–1279px | Tablet |
-| <768px | Mobile |
-
-## 🔗 Deployment
-
-This project is deployed on Vercel. Push to `main` branch for automatic deployment.
-
-## 📄 License
-
-This project was created as a technical assessment.
